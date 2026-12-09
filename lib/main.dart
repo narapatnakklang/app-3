@@ -197,7 +197,7 @@ class _GradientButton extends StatelessWidget {
       radius: 20,
       onTap: onPressed,
       child: Container(
-        height: 58,
+        height: 57,
         width: double.infinity,
         decoration: BoxDecoration(
           gradient: AppColors.main,
