@@ -974,7 +974,7 @@ class _Calculate2PageState extends State<Calculate2Page> {
             onPressed: calculate,
           ),
         ),
-        const SizedBox(height: 26),
+        const SizedBox(height: 25),
         _FadeSlideIn(
           delayMs: 360,
           child: _ResultCard(
