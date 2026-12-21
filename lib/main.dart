@@ -8,36 +8,73 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // เพิ่มธีมตกแต่งแอป
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF0F6FF),
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2563EB)),
-        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF2563EB), foregroundColor: Colors.white, centerTitle: true),
+        scaffoldBackgroundColor: const Color(0xFFEAF3FF),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF2563EB),
+        ),
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(
+            color: Color(0xFF173B75),
+            fontSize: 16,
+          ),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF2563EB),
+          foregroundColor: Colors.white,
+          centerTitle: true,
+          elevation: 0,
+          titleTextStyle: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF2563EB),
             foregroundColor: Colors.white,
-            minimumSize: const Size(double.infinity, 52),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 16,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0xFFF1F6FF),
-          contentPadding: const EdgeInsets.all(16),
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 14,
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFD5E4FF)),
+            borderSide: const BorderSide(
+              color: Color(0xFFBFDBFE),
+            ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFD5E4FF)),
+            borderSide: const BorderSide(
+              color: Color(0xFFBFDBFE),
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFF2563EB), width: 2),
+            borderSide: const BorderSide(
+              color: Color(0xFF2563EB),
+              width: 2,
+            ),
           ),
         ),
       ),
@@ -45,56 +82,61 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-// หน้าเมนู
+
+// หน้าเมนู (เริ่มต้นที่หน้านี้)
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('เมนู')),
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFEAF3FF), Color(0xFFD5E7FF)])),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFFEAF3FF),
+              Color(0xFFD5E7FF),
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Icon(Icons.calculate_rounded, size: 85, color: Color(0xFF2563EB)),
-                const SizedBox(height: 12),
-                const Text(
-                  'Calculator',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFF173B75)),
-                ),
-                const Text(
-                  'โปรแกรมคำนวณพื้นที่และปริมาตร',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 15, color: Color(0xFF64748B)),
-                ),
-                const SizedBox(height: 32),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(
-                      builder: (context) => Calculate1Page(),
-                    ));
-                  },
-                  icon: const Icon(Icons.crop_square),
-                  label: const Text('คำนวณพื้นที่สี่เหลี่ยม'),
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(
-                      builder: (context) => Calculate2Page(),
-                    ));
-                  },
-                  icon: const Icon(Icons.view_in_ar),
-                  label: const Text('ปริมาตรลูกบาศก์'),
-                ),
-              ],
+            padding: const EdgeInsets.all(25),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 430),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Calculate1Page(),
+                        ),
+                      );
+                    },
+                    child: const Text("คำนวณพื้นที่สี่เหลี่ยม"),
+                  ),
+                  const SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Calculate2Page(),
+                        ),
+                      );
+                    },
+                    child: const Text("ปริมาตรลูกบาศก์"),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -102,201 +144,116 @@ class MenuPage extends StatelessWidget {
     );
   }
 }
-// หน้าคำนวณ 1
+// หน้าคํานวณ 1
 class Calculate1Page extends StatefulWidget {
   const Calculate1Page({super.key});
   @override
   State<Calculate1Page> createState() => _Calculate1PageState();
 }
+
 class _Calculate1PageState extends State<Calculate1Page> {
-  // พื้นที่ = กว้าง x ยาว
+  // พื้นที่ x กว้าง x ยาว
+  // output = input1 * input2
+
+  // ========ประกาศตัวแปร คำนวณ =============
   final widthController = TextEditingController();
   final lengthController = TextEditingController();
+
   double area = 0;
   double w = 0;
   double l = 0;
-  void calculate() {
+
+  void calculate(){
     w = double.tryParse(widthController.text) ?? 0;
     l = double.tryParse(lengthController.text) ?? 0;
+
     setState(() {
+      // ใส่สูตร แทนค่าตัวแปร
       area = w * l;
     });
   }
+
+  // ======== สร้างหน้าจอ ============
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('คำนวณพื้นที่สี่เหลี่ยม')),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFEAF3FF), Color(0xFFD5E7FF)])),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // การ์ดแสดงผลลัพธ์
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(color: Colors.blue.withOpacity(0.10), blurRadius: 14, offset: const Offset(0, 5)),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    const Icon(Icons.calculate_rounded, size: 48, color: Color(0xFF2563EB)),
-                    const SizedBox(height: 14),
-                    Text('กว้าง $w เมตร  |  ยาว $l เมตร', style: const TextStyle(fontSize: 16, color: Color(0xFF64748B))),
-                    const SizedBox(height: 12),
-                    const Text('พื้นที่สี่เหลี่ยม',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF173B75))),
-                    const SizedBox(height: 6),
-                    Text('$area ตารางเมตร', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
-                  ],
-                ),
+        appBar: AppBar(title: const Text('คำนวณพื้นที่สี่เหลื่ยม')),
+        body: Column(
+          children: [
+            Text("กว้าง ${w} เมตร ยาว ${l} เมตร"),
+            Text("พื้นที่สี่เหลื่ยม เท่ากับ ${area} ตารางเมตร"),
+            TextField(
+              controller: widthController,
+              decoration: InputDecoration(label: Text("กว้าง (เมตร)"),
+                  icon: Icon(Icons.looks_one_outlined),
+                  iconColor: Colors.pink
               ),
-              const SizedBox(height: 22),
-              // การ์ดกรอกข้อมูล
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(color: Colors.blue.withOpacity(0.08), blurRadius: 12, offset: const Offset(0, 4)),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('กรอกข้อมูล',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF173B75))),
-                    const SizedBox(height: 18),
-                    TextField(
-                      controller: widthController,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'กว้าง (เมตร)',
-                        prefixIcon: Icon(Icons.looks_one_outlined),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: lengthController,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'ยาว (เมตร)',
-                        prefixIcon: Icon(Icons.looks_two_outlined),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton.icon(
-                      onPressed: calculate,
-                      icon: const Icon(Icons.calculate),
-                      label: const Text('คำนวณ'),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+            ),
+            TextField(
+                controller: lengthController,
+                decoration: InputDecoration(label: Text("ยาว (เมตร)"),
+                    icon: Icon(Icons.looks_two_outlined),
+                    iconColor: Colors.pink
+                )
+            ),
+            SizedBox( height: 20,),
+            ElevatedButton(
+                onPressed: calculate,
+                child: Text("คำนวณ")
+            )
+          ],
+        )
     );
   }
 }
-// หน้าคำนวณ 2 : ปริมาตรลูกบาศก์
+
+//ปริมาตรลูกบาศก์
+
 class Calculate2Page extends StatefulWidget {
   const Calculate2Page({super.key});
   @override
   State<Calculate2Page> createState() => _Calculate2PageState();
 }
-class _Calculate2PageState extends State<Calculate2Page> {
+
+class _Calculate2PageState extends State<Calculate2Page>{
+
   double w = 0;
   double volume = 0;
+
   final sideController = TextEditingController();
-  void calculate() {
+
+  void calculate(){
     w = double.tryParse(sideController.text) ?? 0;
+
     setState(() {
+      // ใส่สูตร แทนค่าตัวแปร
       volume = w * w * w;
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('ปริมาตรลูกบาศก์')),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFEAF3FF), Color(0xFFD5E7FF)])),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // การ์ดแสดงผลลัพธ์
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(color: Colors.blue.withOpacity(0.10), blurRadius: 14, offset: const Offset(0, 5)),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    const Icon(Icons.view_in_ar_rounded, size: 48, color: Color(0xFF2563EB)),
-                    const SizedBox(height: 14),
-                    Text('ด้าน $w เมตร', style: const TextStyle(fontSize: 16, color: Color(0xFF64748B))),
-                    const SizedBox(height: 12),
-                    const Text('ปริมาตรลูกบาศก์',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF173B75))),
-                    const SizedBox(height: 6),
-                    Text('$volume ลูกบาศก์เซนติเมตร',
-                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
-                  ],
-                ),
+        appBar: AppBar(title: const Text('ปริมาตรลูกบาศก์')),
+        body: Column(
+          children: [
+            Text("ด้าน ${w} "),
+            Text("ปริมาตรลูกบาศก์ เท่ากับ ${volume} ลูกบาศก์เซนติเมตร"),
+            TextField(
+              controller: sideController,
+              decoration: InputDecoration(label: Text("ด้าน (เมตร)"),
+                  icon: Icon(Icons.looks_one_outlined),
+                  iconColor: Colors.pink
               ),
-              const SizedBox(height: 22),
-              // การ์ดกรอกข้อมูล
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(color: Colors.blue.withOpacity(0.08), blurRadius: 12, offset: const Offset(0, 4)),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('กรอกข้อมูล',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF173B75))),
-                    const SizedBox(height: 18),
-                    TextField(
-                      controller: sideController,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'ด้าน (เมตร)',
-                        prefixIcon: Icon(Icons.looks_one_outlined),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton.icon(
-                      onPressed: calculate,
-                      icon: const Icon(Icons.calculate),
-                      label: const Text('คำนวณ'),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+            ),
+            SizedBox( height: 20,),
+            ElevatedButton(
+                onPressed: calculate,
+                child: Text("คำนวณ")
+            )
+          ],
+        )
     );
   }
 }
